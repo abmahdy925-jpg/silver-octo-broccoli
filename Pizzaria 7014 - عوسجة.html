@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria 7014 - عوسجة | بيتزا، ساندويتشات ودجاج روتي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#B71C1C',
+                            redLight: '#D32F2F',
+                            redDark: '#7F0000',
+                            gold: '#D4AF37',
+                            goldLight: '#F59E0B',
+                            dark: '#141414',
+                            card: '#1E1E1E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar for category tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Subtle gold gradient text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 50%, #B45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Hero background pattern */
+        .hero-bg {
+            background: radial-gradient(circle at top right, rgba(183, 28, 28, 0.35), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.18), transparent 50%),
+                        #0F0F0F;
+        }
+        /* Slide-over transition */
+        #cart-drawer {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-[#0F0F0F] text-white font-cairo antialiased selection:bg-brand-gold selection:text-black">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-[#141414]/95 backdrop-blur-md border-b border-brand-gold/20">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-red to-brand-redDark border border-brand-gold/60 flex items-center justify-center shadow-lg shadow-brand-red/30">
+                    <i class="fa-solid fa-pizza-slice text-brand-gold text-xl"></i>
+                </div>
+                <div class="leading-tight">
+                    <div class="text-xl font-black tracking-wide text-white">
+                        Pizzaria <span class="text-gold-gradient">7014</span>
+                    </div>
+                    <div class="text-xs text-brand-gold/90 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-location-dot text-[10px]"></i>
+                        عوسجة، بنزرت
+                    </div>
+                </div>
+            </a>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a id="nav-call-btn" href="tel:+21654212415"
+                   class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-card border border-brand-gold/40 text-brand-gold hover:bg-brand-gold hover:text-black transition font-bold text-sm">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span dir="ltr">54 212 415</span>
+                </a>
+                <button onclick="toggleCart(true)"
+                        class="relative flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-red to-brand-redLight hover:from-brand-redLight hover:to-brand-red text-white font-bold text-sm shadow-lg shadow-brand-red/30 transition border border-brand-gold/30">
+                    <i class="fa-solid fa-basket-shopping text-brand-gold"></i>
+                    <span class="hidden xs:inline">الطلب</span>
+                    <span id="nav-cart-count" class="bg-brand-gold text-black text-xs font-black rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-bg relative overflow-hidden border-b border-brand-gold/15">
+        <div class="max-w-6xl mx-auto px-4 py-12 sm:py-20 text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-red/20 border border-brand-gold/40 text-brand-gold text-xs sm:text-sm font-bold mb-5">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                مفتوح يومياً في عوسجة • من 07:00 إلى 23:00
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="text-4xl sm:text-6xl font-black mb-4 leading-tight">
+                بيتزيريا <span class="text-gold-gradient">7014</span> عوسجة
+            </h1>
+
+            <!-- Slogan -->
+            <p class="text-gray-300 text-base sm:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
+                مرحباً بيكم في بيتزيريا 7014 🔥<br class="hidden sm:block">
+                اختار طلبك من المينيو وابعثو طول بالتليفون ولا بالواتساب!
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <a href="#menu"
+                   class="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-brand-gold to-amber-500 text-black font-black text-lg shadow-xl shadow-brand-gold/25 hover:scale-[1.02] active:scale-[0.98] transition">
+                    <i class="fa-solid fa-utensils"></i>
+                    اطلب توّا من المينيو
+                </a>
+                <a id="hero-call-btn" href="tel:+21654212415"
+                   class="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-brand-red hover:bg-brand-redLight text-white font-bold text-lg border border-brand-gold/40 shadow-xl shadow-brand-red/25 hover:scale-[1.02] active:scale-[0.98] transition">
+                    <i class="fa-solid fa-phone"></i>
+                    اتصل بنا مباشرة
+                </a>
+            </div>
+
+            <!-- Quick Highlights -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl mx-auto mt-10 pt-8 border-t border-white/10">
+                <div class="flex flex-col items-center gap-1.5">
+                    <i class="fa-solid fa-truck-fast text-brand-gold text-xl"></i>
+                    <span class="text-xs sm:text-sm font-bold text-gray-200">توصيل سريع في عوسجة</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                    <i class="fa-solid fa-award text-brand-gold text-xl"></i>
+                    <span class="text-xs sm:text-sm font-bold text-gray-200">جودة وبنة مضمونة</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-green-400 text-xl"></i>
+                    <span class="text-xs sm:text-sm font-bold text-gray-200">طلب مباشر واتساب</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MENU SECTION ==================== -->
+    <main id="menu" class="max-w-6xl mx-auto px-4 py-10 sm:py-14 pb-28">
+        <!-- Section Title -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+            <div>
+                <span class="text-brand-gold text-xs font-bold uppercase tracking-wider">قائمة الطعام الكاملة</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">
+                    المينيو متاعنا <span class="text-brand-redLight">•</span> <span class="text-gold-gradient">Pizzaria 7014</span>
+                </h2>
+            </div>
+            <!-- Search Input -->
+            <div class="relative w-full sm:w-72">
+                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                <input id="search-input" type="text" placeholder="لوج: بيتزا، ma9loub، routi، دجاج..."
+                       oninput="renderMenu()"
+                       class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-brand-card border border-white/10 focus:border-brand-gold focus:outline-none text-sm text-white placeholder-gray-400 transition">
+            </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-8 sticky top-[72px] z-30 bg-[#0F0F0F]/95 backdrop-blur py-2">
+            <!-- Tabs injected by JS -->
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <!-- Cards injected by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-16 bg-brand-card rounded-3xl border border-white/5">
+            <i class="fa-solid fa-face-meh text-4xl text-brand-gold/60 mb-3"></i>
+            <p class="text-lg font-bold text-gray-200">مالقينا حتى ماكلة بالاسم هذا</p>
+            <p class="text-sm text-gray-400 mt-1">جرب تبحث بكلمة أخرى أو اختار قسم "الكل"</p>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-[#141414] border-t border-brand-gold/25 pt-10 pb-24 sm:pb-10">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center sm:text-right">
+            <!-- About -->
+            <div>
+                <div class="text-2xl font-black mb-2">
+                    Pizzaria <span class="text-gold-gradient">7014</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    بيتزيريا ووجبات سريعة في قلب عوسجة. نخدمولكم كل شي طازة وسخون كل يوم من 07:00 متاع الصباح للـ 23:00.
+                </p>
+            </div>
+            <!-- Location & Hours -->
+            <div class="space-y-2.5 text-sm">
+                <div class="font-bold text-brand-gold text-base mb-1">معلومات المحل</div>
+                <p class="text-gray-300 flex items-center justify-center sm:justify-start gap-2">
+                    <i class="fa-solid fa-location-dot text-brand-redLight"></i>
+                    عوسجة 7014، ولاية بنزرت
+                </p>
+                <p class="text-gray-300 flex items-center justify-center sm:justify-start gap-2">
+                    <i class="fa-solid fa-clock text-brand-gold"></i>
+                    يومياً من 07:00 إلى 23:00
+                </p>
+            </div>
+            <!-- Contact -->
+            <div class="space-y-3">
+                <div class="font-bold text-brand-gold text-base">اطلب بالتليفون أو الواتساب</div>
+                <a id="footer-call-btn" href="tel:+21654212415"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-red hover:bg-brand-redLight text-white font-bold text-sm transition border border-brand-gold/30">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span dir="ltr">54 212 415</span>
+                </a>
+                <p class="text-[11px] text-gray-500">
+                    * رقم الهاتف قابل للتغيير مباشرة من إعدادات الكود (متغير <code class="text-brand-gold">PHONE_NUMBER</code>)
+                </p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 mt-8 pt-5 border-t border-white/5 text-center text-xs text-gray-500">
+            © 2026 Pizzaria 7014 - عوسجة. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING CART BUTTON ==================== -->
+    <button id="floating-cart-btn" onclick="toggleCart(true)"
+            class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-auto z-40 flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-brand-red to-brand-redDark border-2 border-brand-gold text-white shadow-2xl shadow-black/80 hover:scale-[1.02] active:scale-[0.98] transition">
+        <div class="flex items-center gap-3">
+            <div class="relative">
+                <i class="fa-solid fa-basket-shopping text-brand-gold text-xl"></i>
+                <span id="float-cart-count" class="absolute -top-2 -right-2 bg-brand-gold text-black text-[11px] font-black rounded-full w-5 h-5 flex items-center justify-center">0</span>
+            </div>
+            <span class="font-bold text-sm sm:text-base">تأكيد الطلب</span>
+        </div>
+        <div class="font-black text-brand-gold text-base sm:text-lg">
+            <span id="float-cart-total">0.00</span> د.ت
+        </div>
+    </button>
+
+    <!-- ==================== CART OVERLAY & DRAWER ==================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-[#161616] border-r border-brand-gold/30 z-50 flex flex-col transform -translate-x-full shadow-2xl">
+        <!-- Drawer Header -->
+        <div class="p-4 border-b border-white/10 flex items-center justify-between bg-[#1D1D1D]">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-receipt text-brand-gold text-xl"></i>
+                <h3 class="text-lg font-black text-white">سلة الطلبات متاعك</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-brand-red text-gray-300 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Content (Scrollable) -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-4">
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="space-y-3">
+                <!-- Items injected by JS -->
+            </div>
+
+            <!-- Empty Cart Message -->
+            <div id="cart-empty" class="text-center py-12">
+                <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-basket-shopping text-2xl text-brand-gold/50"></i>
+                </div>
+                <p class="font-bold text-gray-300">السلة فارغة توّا</p>
+                <p class="text-xs text-gray-500 mt-1">أضف بيتزا، ساندويتش ولا دجاج من المينيو</p>
+            </div>
+
+            <!-- Customer Details Form -->
+            <div id="cart-form" class="hidden pt-4 border-t border-white/10 space-y-3">
+                <h4 class="font-bold text-brand-gold text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-user-pen"></i>
+                    معلومات الطلب متاعك
+                </h4>
+
+                <!-- Order Type Toggle -->
+                <div class="grid grid-cols-2 gap-2 bg-[#0F0F0F] p-1 rounded-xl border border-white/10">
+                    <button type="button" id="type-delivery" onclick="setOrderType('delivery')"
+                            class="py-2 rounded-lg text-xs font-bold bg-brand-red text-white transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-motorcycle"></i>
+                        توصيل (Livraison)
+                    </button>
+                    <button type="button" id="type-pickup" onclick="setOrderType('pickup')"
+                            class="py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-store"></i>
+                        ناخوها من المحل
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">اسمك</label>
+                    <input id="customer-name" type="text" placeholder="مثلاً: مهدي"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F0F0F] border border-white/10 focus:border-brand-gold focus:outline-none text-sm text-white">
+                </div>
+
+                <div id="phone-field">
+                    <label class="block text-xs text-gray-400 mb-1">رقم التليفون</label>
+                    <input id="customer-phone" type="tel" dir="ltr" placeholder="مثلاً: 54 212 415"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F0F0F] border border-white/10 focus:border-brand-gold focus:outline-none text-sm text-white text-right">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">ملاحظة إضافية (اختياري)</label>
+                    <input id="customer-note" type="text" placeholder="مثلاً: بلاش هريسة، زيدني صوص..."
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F0F0F] border border-white/10 focus:border-brand-gold focus:outline-none text-sm text-white">
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div id="cart-footer" class="p-4 bg-[#1D1D1D] border-t border-brand-gold/20 space-y-3 hidden">
+            <div class="flex items-center justify-between text-base">
+                <span class="text-gray-300 font-bold">المجموع الجملي:</span>
+                <span class="text-2xl font-black text-brand-gold"><span id="drawer-cart-total">0.00</span> د.ت</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <button onclick="sendWhatsAppOrder()"
+                    class="w-full py-3.5 rounded-2xl bg-green-600 hover:bg-green-500 text-white font-black text-base flex items-center justify-center gap-2 shadow-lg transition">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                أرسل الطلب عبر واتساب
+            </button>
+
+            <a id="drawer-call-btn" href="tel:+21654212415"
+               class="w-full py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-redLight hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 border border-brand-gold/30 transition">
+                <i class="fa-solid fa-phone-volume"></i>
+                اتصل لتمرير الطلب (<span dir="ltr">54 212 415</span>)
+            </a>
+        </div>
+    </aside>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-2xl bg-brand-gold text-black font-black text-sm shadow-2xl flex items-center gap-2">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-msg">تمت الإضافة للطلب</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ============================================================
+        // ⚙️ إعدادات رقم الهاتف (بدّل الرقم هنا برقم البيتزيريا الحقيقي)
+        // ============================================================
+        const PHONE_DISPLAY = "54 212 415";        // الرقم اللي يظهر للناس
+        const PHONE_NUMBER  = "21654212415";       // الرقم بصيغة دولية (216 + 8 أرقام بدون مسافات)
+
+        // Apply phone number to all call links
+        function initPhoneLinks() {
+            const telHref = `tel:+${PHONE_NUMBER}`;
+            ['nav-call-btn', 'hero-call-btn', 'footer-call-btn', 'drawer-call-btn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.href = telHref;
+                    const span = el.querySelector('span[dir="ltr"]');
+                    if (span) span.textContent = PHONE_DISPLAY;
+                }
+            });
+        }
+
+        // ============================================================
+        // 🍕 قائمة الطعام الكاملة (Pizzaria 7014)
+        // ============================================================
+        const CATEGORIES = [
+            { id: 'all', name: 'الكل', icon: 'fa-utensils' },
+            { id: 'pizza', name: 'بيتزا', icon: 'fa-pizza-slice' },
+            { id: 'sandwich', name: 'ساندويتشات & مقلوب', icon: 'fa-burger' },
+            { id: 'chicken', name: 'دجاج روتي & أطباق', icon: 'fa-drumstick-bite' },
+            { id: 'sides', name: 'مقبلات & مشروبات', icon: 'fa-glass-water' }
+        ];
+
+        const MENU_ITEMS = [
+            // --- بيتزا (Mini / Moyen / Maxi) ---
+            { id: 2, category: 'pizza', name: 'بيتزا نيبتون (تون)', keywords: 'pizza neptune thon', desc: 'صلصة طماطم، تون، موزاريلا، كبار، بصل وزيتون', price: 12.0, sizes: { Mini: 6.5, Moyen: 12.0, Maxi: 16.0 }, icon: 'fa-pizza-slice', badge: 'الأكثر طلباً', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80' },
+            { id: 4, category: 'pizza', name: 'بيتزا إسكالوب', keywords: 'pizza escalope escalop scalop djej poulet chicken', desc: 'قطع إسكالوب متبل، موزاريلا، فلفل وشومبينيون', price: 12.5, sizes: { Mini: 8.5, Moyen: 12.5, Maxi: 18.0 }, icon: 'fa-pizza-slice', badge: '', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80' },
+            { id: 39, category: 'pizza', name: 'بيتزا شاورما', keywords: 'pizza chawarma chwarma shawarma', desc: 'صلصة طماطم، شاورما دجاج متبلة، موزاريلا وزيتون', price: 12.5, sizes: { Mini: 8.5, Moyen: 12.5, Maxi: 18.0 }, icon: 'fa-pizza-slice', badge: 'بنة', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80' },
+            { id: 40, category: 'pizza', name: 'بيتزا فيجيتاريان (Végétarienne)', keywords: 'pizza vegetarien vegetarienne veg legumes khodhra', desc: 'صلصة طماطم، موزاريلا، فلفل، بصل، طماطم، شومبينيون وزيتون', price: 11.0, sizes: { Mini: 7.0, Moyen: 11.0, Maxi: 15.0 }, icon: 'fa-pizza-slice', badge: 'خضر', image: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80' },
+            { id: 7, category: 'pizza', name: 'بيتزا 7014', keywords: 'pizza 7014 714 speciale mixte', desc: 'خلطة البيتزيريا الخاصة 7014: تون، إسكالوب، جبن، شومبينيون وزيتون', price: 15.0, sizes: { Mini: 10.5, Moyen: 15.0, Maxi: 22.0 }, icon: 'fa-star', badge: '7014', image: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80' },
+            { id: 41, category: 'pizza', name: 'بيتزا تركي (Turk)', keywords: 'pizza turk turque turkey double pate patte escalope scalop chawarma chwarma mozzarella jambon champignon', desc: 'Double pâte، إسكالوب، شاورما، موزاريلا، جامبون وشومبينيون', price: 20.0, sizes: { Moyen: 20.0, Maxi: 25.0 }, defaultSize: 'Moyen', icon: 'fa-crown', badge: 'Double Pâte', image: 'https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=600&q=80' },
+            { id: 5, category: 'pizza', name: 'بيتزا بيبروني', keywords: 'pizza pepperoni peperoni hara', desc: 'شرائح بيبروني حارة، موزاريلا ذائبة وزعتر', price: 13.5, sizes: { Mini: 9.5, Moyen: 13.5, Maxi: 20.0 }, icon: 'fa-fire', badge: 'حارة', image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80' },
+            { id: 42, category: 'pizza', name: 'بيتزا 4 سيزون (4 Saisons)', keywords: 'pizza 4 saison saisons quatre', desc: 'موزاريلا، تون، جامبون، شومبينيون، فلفل وزيتون', price: 13.5, sizes: { Mini: 9.0, Moyen: 13.5, Maxi: 19.0 }, icon: 'fa-pizza-slice', badge: 'بنة', image: 'https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=600&q=80' },
+            { id: 43, category: 'pizza', name: 'بيتزا جامبون', keywords: 'pizza jambon', desc: 'صلصة طماطم، جامبون، موزاريلا ذائبة وزيتون', price: 11.5, sizes: { Mini: 7.5, Moyen: 11.5, Maxi: 16.0 }, icon: 'fa-pizza-slice', badge: '', image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80' },
+            { id: 44, category: 'pizza', name: 'بيتزا شومبينيون (Champignon)', keywords: 'pizza champignon champignons fekous', desc: 'صلصة طماطم، شومبينيون طازج، موزاريلا، زعتر وزيتون', price: 11.0, sizes: { Mini: 7.0, Moyen: 11.0, Maxi: 15.0 }, icon: 'fa-pizza-slice', badge: '', image: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80' },
+            { id: 1, category: 'pizza', name: 'بيتزا مارغريتا', keywords: 'pizza margherita margarita marguerite', desc: 'صلصة طماطم إيطالية، موزاريلا، زعتر وزيتون', price: 9.0, sizes: { Mini: 5.0, Moyen: 9.0, Maxi: 11.0 }, icon: 'fa-pizza-slice', badge: 'كلاسيك', image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80' },
+
+            // --- ساندويتشات & مقلوب ---
+            { id: 8, category: 'sandwich', name: 'مقلوب إسكالوب', keywords: 'ma9loub makloub maqloub escalope escalop scalop sandwich', desc: 'عجينة بيتزا طازجة، إسكالوب، جبن، سلاطة وصوص', price: 8.0, icon: 'fa-bread-slice', badge: 'الأكثر طلباً', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80' },
+            { id: 23, category: 'sandwich', name: 'مقلوب شاورما', keywords: 'ma9loub makloub maqloub chawarma chwarma shawarma sandwich', desc: 'عجينة بيتزا طازجة، شاورما دجاج متبلة، جبن، سلاطة وصوص', price: 8.0, icon: 'fa-bread-slice', badge: 'بنة', image: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80' },
+            { id: 30, category: 'sandwich', name: 'مقلوب دجاج', keywords: 'ma9loub makloub maqloub djej djaj poulet chicken sandwich', desc: 'عجينة بيتزا طازجة، دجاج مشوي، جبن، سلاطة وصوص', price: 9.0, icon: 'fa-drumstick-bite', badge: 'مقلوب', image: 'https://images.unsplash.com/photo-1536964549204-cce9eab227bd?auto=format&fit=crop&w=600&q=80' },
+            { id: 9, category: 'sandwich', name: 'مقلوب تون', keywords: 'ma9loub makloub maqloub thon ton sandwich', desc: 'عجينة بيتزا سخونة، تون، جبن، هريسة وسلاطة', price: 7.0, icon: 'fa-bread-slice', badge: '', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80' },
+            { id: 24, category: 'sandwich', name: 'طابونة إسكالوب', keywords: 'tabouna tabona sandwich escalope escalop scalop', desc: 'خبز طابونة سخون، إسكالوب متبل، جبن، سلاطة، هريسة وصوص', price: 6.0, icon: 'fa-bread-slice', badge: 'طابونة', image: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=80' },
+            { id: 25, category: 'sandwich', name: 'طابونة شاورما', keywords: 'tabouna tabona sandwich chawarma chwarma shawarma', desc: 'خبز طابونة، شاورما دجاج، ثومية، فريت، سلاطة وهريسة', price: 6.0, icon: 'fa-hotdog', badge: 'طابونة', image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80' },
+            { id: 29, category: 'sandwich', name: 'طابونة دجاج', keywords: 'tabouna tabona sandwich djej djaj poulet chicken', desc: 'خبز طابونة سخون، دجاج مشوي، جبن، فريت وسلاطة', price: 7.0, icon: 'fa-drumstick-bite', badge: 'طابونة', image: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=600&q=80' },
+            { id: 26, category: 'sandwich', name: 'طابونة تون', keywords: 'tabouna tabona sandwich thon ton', desc: 'خبز طابونة سخون، تون، عظم، هريسة، زيتون وسلاطة', price: 5.0, icon: 'fa-bread-slice', badge: 'طابونة', image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80' },
+            { id: 27, category: 'sandwich', name: 'طابونة جامبون', keywords: 'tabouna tabona sandwich jambon', desc: 'خبز طابونة، جامبون، جبن، هريسة، سلاطة وصوص', price: 5.0, icon: 'fa-bread-slice', badge: 'طابونة', image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80' },
+            { id: 28, category: 'sandwich', name: 'طابونة كفتاجي', keywords: 'tabouna tabona sandwich kafteji kaftaji tounsi', desc: 'خبز طابونة تونسي أصيل بالكفتاجي، هريسة، عظم وفلفل', price: 3.5, icon: 'fa-burger', badge: 'تونسي', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80' },
+            { id: 31, category: 'sandwich', name: 'لبناني إسكالوب', keywords: 'libanais libane sandwich escalope escalop scalop', desc: 'خبز لبناني، إسكالوب متبل، جبن، ثومية، فريت وسلاطة', price: 8.0, icon: 'fa-bread-slice', badge: 'لبناني', image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80' },
+            { id: 32, category: 'sandwich', name: 'لبناني شاورما', keywords: 'libanais libane sandwich chawarma chwarma shawarma', desc: 'خبز لبناني، شاورما دجاج، ثومية، فريت، سلاطة ومخلل', price: 8.0, icon: 'fa-hotdog', badge: 'لبناني', image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80' },
+            { id: 33, category: 'sandwich', name: 'لبناني دجاج', keywords: 'libanais libane sandwich djej djaj poulet chicken', desc: 'خبز لبناني، دجاج مشوي، جبن، ثومية، فريت وسلاطة', price: 9.0, icon: 'fa-drumstick-bite', badge: 'لبناني', image: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=600&q=80' },
+            { id: 34, category: 'sandwich', name: 'لبناني تون', keywords: 'libanais libane sandwich thon ton', desc: 'خبز لبناني، تون، جبن، هريسة، فريت وسلاطة', price: 7.0, icon: 'fa-bread-slice', badge: 'لبناني', image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80' },
+            { id: 10, category: 'sandwich', name: 'ساندويتش شاورما', keywords: 'sandwich chawarma chwarma shawarma', desc: 'شاورما دجاج متبلة، ثومية، فريت، خيار مخلل', price: 8.0, icon: 'fa-hotdog', badge: '', image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80' },
+            { id: 11, category: 'sandwich', name: 'ساندويتش كفتاجي / كاسكروط', keywords: 'sandwich kafteji kaskrout cascrout tounsi', desc: 'كاسكروط تونسي أصيل مع هريسة، عظم وفلفل', price: 6.5, icon: 'fa-burger', badge: 'تونسي', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80' },
+            { id: 12, category: 'sandwich', name: 'باڨيت فارسي', keywords: 'baguette farcie farsi sandwich', desc: 'باڨيت محشية جبن، إسكالوب أو تون، سلاطة وصوص', price: 9.5, icon: 'fa-bread-slice', badge: 'مشبّع', image: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=80' },
+
+            // --- دجاج روتي & أطباق ---
+            { id: 13, category: 'chicken', name: 'دجاجة روتي', keywords: 'djej djeja routi roti poulet kamla sec complet chicken', desc: 'دجاجة روتي محمّرة على أصولها • Sec: دجاجة وحدها | Complet: مع فريت، سلاطة وصوص', price: 16.0, sizes: { Sec: 16.0, Complet: 25.0 }, defaultSize: 'Sec', icon: 'fa-drumstick-bite', badge: 'روتي عائلي', image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=600&q=80' },
+            { id: 14, category: 'chicken', name: 'نصف دجاجة (روتي)', keywords: 'nos nous djej djeja routi roti poulet sec complet chicken', desc: 'نصف دجاجة روتي محمّرة • Sec: وحدها | Complet: مع فريت، سلاطة وخبز', price: 9.0, sizes: { Sec: 9.0, Complet: 15.0 }, defaultSize: 'Sec', icon: 'fa-drumstick-bite', badge: 'روتي', image: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=600&q=80' },
+            { id: 15, category: 'chicken', name: 'ربع دجاجة (روتي)', keywords: 'rbo3 rbo djej djeja routi roti poulet sec complet chicken', desc: 'ربع دجاجة روتي • Sec: وحدها | Complet: مع فريت، سلاطة وصوص ثومية', price: 4.5, sizes: { Sec: 4.5, Complet: 10.0 }, defaultSize: 'Sec', icon: 'fa-drumstick-bite', badge: 'روتي', image: 'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80' },
+            { id: 16, category: 'chicken', name: 'طبق إسكالوب ڨريي', keywords: 'plat escalope grille escalop djej', desc: 'إسكالوب ڨريي مع فريت، روز، سلاطة تونسية وصوص', price: 13.5, icon: 'fa-plate-wheat', badge: '', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80' },
+            { id: 17, category: 'chicken', name: 'طبق شاورما', keywords: 'plat chawarma chwarma shawarma', desc: 'شاورما دجاج مع فريت، ثومية وسلاطة', price: 12.5, icon: 'fa-plate-wheat', badge: '', image: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=600&q=80' },
+            { id: 18, category: 'chicken', name: 'كالزون سبيسيال', keywords: 'calzone speciale', desc: 'فطيرة إيطالية مقفولة بالجبن، الإسكالوب والشومبينيون', price: 11.5, icon: 'fa-pizza-slice', badge: 'بنة', image: 'https://images.unsplash.com/photo-1536964549204-cce9eab227bd?auto=format&fit=crop&w=600&q=80' },
+            { id: 35, category: 'chicken', name: 'عجة إسكالوب', keywords: 'ojja oja 3oja escalope escalop scalop', desc: 'عجة تونسية سخونة بصلصة الطماطم الحارة وقطع الإسكالوب', price: 10.0, icon: 'fa-fire-burner', badge: 'تونسي', image: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=600&q=80' },
+            { id: 36, category: 'chicken', name: 'عجة شاورما', keywords: 'ojja oja 3oja chawarma chwarma shawarma', desc: 'عجة تونسية سخونة بصلصة الطماطم والشاورما المتبلة', price: 10.0, icon: 'fa-fire-burner', badge: 'تونسي', image: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=600&q=80' },
+            { id: 37, category: 'chicken', name: 'عجة مرقاز', keywords: 'ojja oja 3oja merguez mergez', desc: 'عجة تونسية أصيلة بالمرقاز، الفلفل والهريسة', price: 11.0, icon: 'fa-fire-burner', badge: 'الأكثر طلباً', image: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=600&q=80' },
+            { id: 38, category: 'chicken', name: 'عجة نورمال', keywords: 'ojja oja 3oja normal 3adiya simple', desc: 'عجة تونسية عادية بالعظم، صلصة طماطم وفلفل حار', price: 7.0, icon: 'fa-fire-burner', badge: 'كلاسيك', image: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=600&q=80' },
+
+            // --- مقبلات & مشروبات ---
+            { id: 19, category: 'sides', name: 'صحن فريت (كبير)', keywords: 'frite frites batata', desc: 'بطاطا مقرمشة سخونة مع كاتشاب ومايونيز', price: 4.5, icon: 'fa-bowl-food', badge: '', image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80' },
+            { id: 20, category: 'sides', name: 'قازوز 1 لتر', keywords: 'gazouz cola boga fanta sprite boisson', desc: 'كوكا كولا، بوڨا، فانتا أو سبرايت بارد', price: 3.5, icon: 'fa-bottle-water', badge: 'بارد', image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80' },
+            { id: 21, category: 'sides', name: 'كانيت (Canette)', keywords: 'canette gazouz boisson', desc: 'مشروب غازي بارد 24cl / 33cl', price: 2.0, icon: 'fa-glass-water', badge: '', image: 'https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=600&q=80' },
+            { id: 22, category: 'sides', name: 'ماء معدني 1.5L', keywords: 'me ma eau water', desc: 'قارورة ماء باردة', price: 1.5, icon: 'fa-droplet', badge: '', image: 'https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=600&q=80' }
+        ];
+
+        // App State
+        let currentCategory = 'all';
+        let cart = {}; // { cartKey: qty }
+        let orderType = 'delivery';
+        let selectedSizes = {}; // { itemId: 'Mini' | 'Moyen' | 'Maxi' | 'Sec' | 'Complet' }
+
+        function getDefaultSize(item) {
+            if (!item.sizes) return null;
+            if (item.defaultSize && item.sizes[item.defaultSize] !== undefined) return item.defaultSize;
+            const keys = Object.keys(item.sizes);
+            return keys.includes('Moyen') ? 'Moyen' : keys[0];
+        }
+
+        function selectSize(itemId, size) {
+            selectedSizes[itemId] = size;
+            renderMenu();
+        }
+
+        function getCartKey(item) {
+            if (item.sizes) {
+                const size = selectedSizes[item.id] || getDefaultSize(item);
+                return `${item.id}_${size}`;
+            }
+            return `${item.id}`;
+        }
+
+        function getItemPrice(item, size) {
+            if (item.sizes && size && item.sizes[size] !== undefined) {
+                return item.sizes[size];
+            }
+            return item.price;
+        }
+
+        // Render Category Tabs
+        function renderTabs() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = currentCategory === cat.id;
+                return `
+                    <button onclick="selectCategory('${cat.id}')"
+                            class="flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-bold transition border
+                            ${isActive
+                                ? 'bg-gradient-to-r from-brand-red to-brand-redLight text-white border-brand-gold shadow-lg shadow-brand-red/30'
+                                : 'bg-brand-card text-gray-300 border-white/10 hover:border-brand-gold/50 hover:text-white'}">
+                        <i class="fa-solid ${cat.icon} ${isActive ? 'text-brand-gold' : 'text-brand-gold/70'}"></i>
+                        ${cat.name}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(catId) {
+            currentCategory = catId;
+            renderTabs();
+            renderMenu();
+        }
+
+        // Render Menu Cards
+        function renderMenu() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const grid = document.getElementById('menu-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            const filtered = MENU_ITEMS.filter(item => {
+                const matchCat = currentCategory === 'all' || item.category === currentCategory;
+                const searchable = `${item.name} ${item.desc} ${item.keywords || ''}`.toLowerCase();
+                const matchQuery = !query || searchable.includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const sizeKeys = item.sizes ? Object.keys(item.sizes) : [];
+                const activeSize = item.sizes ? (selectedSizes[item.id] || getDefaultSize(item)) : null;
+                const displayPrice = getItemPrice(item, activeSize);
+                const cartKey = item.sizes ? `${item.id}_${activeSize}` : `${item.id}`;
+                const qty = cart[cartKey] || 0;
+                const gridColsClass = sizeKeys.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
+                return `
+                    <article class="bg-brand-card rounded-3xl border border-white/10 hover:border-brand-gold/50 p-4 flex flex-col justify-between transition group hover:-translate-y-0.5 shadow-lg">
+                        <div>
+                            <!-- Visual Top Header -->
+                            <div class="relative h-40 rounded-2xl bg-gradient-to-br from-brand-redDark/70 via-[#241313] to-[#1A1A1A] border border-brand-gold/20 flex items-center justify-center mb-4 overflow-hidden">
+                                <img src="${item.image}" alt="${item.name}" loading="lazy"
+                                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                <i class="fa-solid ${item.icon} hidden text-5xl text-brand-gold/90"></i>
+                                ${item.badge ? `
+                                    <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-brand-gold text-black text-[11px] font-black shadow">
+                                        ${item.badge}
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <!-- Title & Description -->
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="font-black text-lg text-white leading-snug">${item.name}</h3>
+                                <span class="whitespace-nowrap font-black text-brand-gold text-base bg-brand-gold/10 px-2.5 py-0.5 rounded-xl border border-brand-gold/20">
+                                    ${displayPrice.toFixed(2)} د.ت
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-3">
+                                ${item.desc}
+                            </p>
+
+                            ${item.sizes ? `
+                                <!-- Size / Variant Selector (Mini/Moyen/Maxi or Sec/Complet) -->
+                                <div class="grid ${gridColsClass} gap-1.5 mb-4 bg-[#0F0F0F] p-1 rounded-xl border border-white/10">
+                                    ${sizeKeys.map(sz => `
+                                        <button type="button" onclick="selectSize(${item.id}, '${sz}')"
+                                                class="py-1.5 rounded-lg text-xs font-bold transition
+                                                ${activeSize === sz
+                                                    ? 'bg-brand-gold text-black shadow'
+                                                    : 'text-gray-400 hover:text-white'}">
+                                            ${sz}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            ` : `<div class="mb-2"></div>`}
+                        </div>
+
+                        <!-- Action Button -->
+                        <div>
+                            ${qty === 0 ? `
+                                <button onclick="addToCart('${cartKey}')"
+                                        class="w-full py-2.5 rounded-xl bg-gradient-to-r from-brand-red to-brand-redLight hover:from-brand-gold hover:to-amber-500 text-white hover:text-black font-bold text-sm transition flex items-center justify-center gap-2 border border-brand-gold/20">
+                                    <i class="fa-solid fa-plus"></i>
+                                    أضف للطلب ${activeSize ? `(${activeSize})` : ''}
+                                </button>
+                            ` : `
+                                <div class="flex items-center justify-between bg-[#0F0F0F] border border-brand-gold/60 rounded-xl p-1">
+                                    <button onclick="updateQty('${cartKey}', 1)"
+                                            class="w-9 h-9 rounded-lg bg-brand-red hover:bg-brand-redLight text-white font-black flex items-center justify-center transition">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                    <span class="font-black text-brand-gold text-sm sm:text-base">${qty} ${activeSize ? `(${activeSize})` : 'في الطلب'}</span>
+                                    <button onclick="updateQty('${cartKey}', -1)"
+                                            class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white font-black flex items-center justify-center transition">
+                                        <i class="fa-solid fa-minus"></i>
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Cart Functions
+        function addToCart(cartKey) {
+            cart[cartKey] = (cart[cartKey] || 0) + 1;
+            const [idStr, size] = String(cartKey).split('_');
+            const item = MENU_ITEMS.find(i => i.id === Number(idStr));
+            showToast(`تزاد "${item.name}${size ? ` (${size})` : ''}" للسلة`);
+            updateUI();
+        }
+
+        function updateQty(cartKey, delta) {
+            if (!cart[cartKey]) return;
+            cart[cartKey] += delta;
+            if (cart[cartKey] <= 0) delete cart[cartKey];
+            updateUI();
+        }
+
+        function getCartSummary() {
+            let count = 0;
+            let total = 0;
+            const items = [];
+            for (const [cartKey, qty] of Object.entries(cart)) {
+                const [idStr, size] = String(cartKey).split('_');
+                const item = MENU_ITEMS.find(i => i.id === Number(idStr));
+                if (item) {
+                    const unitPrice = getItemPrice(item, size);
+                    const displayName = size ? `${item.name} (${size})` : item.name;
+                    count += qty;
+                    total += unitPrice * qty;
+                    items.push({ ...item, cartKey, name: displayName, price: unitPrice, qty });
+                }
+            }
+            return { count, total, items };
+        }
+
+        function updateUI() {
+            const { count, total, items } = getCartSummary();
+
+            // Update counters & totals
+            document.getElementById('nav-cart-count').textContent = count;
+            document.getElementById('float-cart-count').textContent = count;
+            document.getElementById('float-cart-total').textContent = total.toFixed(2);
+            document.getElementById('drawer-cart-total').textContent = total.toFixed(2);
+
+            // Re-render menu to show active quantities
+            renderMenu();
+
+            // Update Drawer Content
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('cart-empty');
+            const form = document.getElementById('cart-form');
+            const footer = document.getElementById('cart-footer');
+
+            if (items.length === 0) {
+                container.innerHTML = '';
+                emptyMsg.classList.remove('hidden');
+                form.classList.add('hidden');
+                footer.classList.add('hidden');
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            form.classList.remove('hidden');
+            footer.classList.remove('hidden');
+
+            container.innerHTML = items.map(item => `
+                <div class="bg-[#0F0F0F] rounded-2xl p-3 border border-white/10 flex items-center justify-between gap-3">
+                    <div class="flex-1 min-w-0">
+                        <div class="font-bold text-white text-sm truncate">${item.name}</div>
+                        <div class="text-xs text-brand-gold font-semibold mt-0.5">
+                            ${item.price.toFixed(2)} د.ت × ${item.qty} = ${(item.price * item.qty).toFixed(2)} د.ت
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="updateQty('${item.cartKey}', 1)"
+                                class="w-8 h-8 rounded-lg bg-brand-red hover:bg-brand-redLight text-white text-xs flex items-center justify-center transition">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <span class="w-6 text-center font-black text-sm">${item.qty}</span>
+                        <button onclick="updateQty('${item.cartKey}', -1)"
+                                class="w-8 h-8 rounded-lg bg-white/10 hover:bg-red-900 text-white text-xs flex items-center justify-center transition">
+                            <i class="fa-solid ${item.qty === 1 ? 'fa-trash' : 'fa-minus'}"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle Drawer
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('-translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('-translate-x-full');
+            }
+        }
+
+        // Order Type Switch
+        function setOrderType(type) {
+            orderType = type;
+            const btnDel = document.getElementById('type-delivery');
+            const btnPick = document.getElementById('type-pickup');
+
+            if (type === 'delivery') {
+                btnDel.className = 'py-2 rounded-lg text-xs font-bold bg-brand-red text-white transition flex items-center justify-center gap-1.5';
+                btnPick.className = 'py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition flex items-center justify-center gap-1.5';
+            } else {
+                btnPick.className = 'py-2 rounded-lg text-xs font-bold bg-brand-red text-white transition flex items-center justify-center gap-1.5';
+                btnDel.className = 'py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition flex items-center justify-center gap-1.5';
+            }
+        }
+
+        // Send Order via WhatsApp
+        function sendWhatsAppOrder() {
+            const { items, total } = getCartSummary();
+            if (items.length === 0) return;
+
+            const name = document.getElementById('customer-name').value.trim() || 'غير محدد';
+            const phone = document.getElementById('customer-phone').value.trim() || 'غير محدد';
+            const note = document.getElementById('customer-note').value.trim();
+
+            let msg = `🍕 *طلب جديد - Pizzaria 7014 (عوسجة)*\n`;
+            msg += `━━━━━━━━━━━━━━━━━━\n`;
+            items.forEach(i => {
+                msg += `• ${i.name} × ${i.qty} = ${(i.price * i.qty).toFixed(2)} د.ت\n`;
+            });
+            msg += `━━━━━━━━━━━━━━━━━━\n`;
+            msg += `💰 *المجموع الجملي:* ${total.toFixed(2)} د.ت\n`;
+            msg += `🚚 *الطريقة:* ${orderType === 'delivery' ? 'توصيل (Livraison)' : 'ناخوها من المحل'}\n`;
+            msg += `👤 *الاسم:* ${name}\n`;
+            msg += `📞 *الهاتف:* ${phone}\n`;
+            if (note) {
+                msg += `📝 *ملاحظة:* ${note}\n`;
+            }
+
+            const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 1800);
+        }
+
+        // Initialize on Load
+        initPhoneLinks();
+        renderTabs();
+        renderMenu();
+    </script>
+</body>
+</html>
